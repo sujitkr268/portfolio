@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #08090A;
+  --color-carbon: #121316;
+  --color-acid: #5E6AD2;
+  --color-cyan: #8A8F98;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #08090A;
+  --bg-surface: rgba(18, 19, 22, 0.72);
+  --bg-surface-hover: #1A1D24;
+  --border-subtle: #22252B;
+  --border-focus: #3A3F4B;
+  --text-primary: #F7F8F8;
+  --text-secondary: #8A8F98;
+  --text-muted: #62666D;
+  --accent-primary: #5E6AD2;
+  --accent-glow: rgba(94, 106, 210, 0.14);
+}
+
+html.light {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-surface-hover: #F1F5F9;
+  --border-subtle: #E2E8F0;
+  --border-focus: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --accent-primary: #4F46E5;
+  --accent-glow: rgba(79, 70, 229, 0.12);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light mode clean surface & text overrides */
+html.light body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+}
+
+html.light .bg-motion-lab-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+}
+
+html.light .cinematic-vignette {
+  background: radial-gradient(
+    circle at 50% 35%,
+    transparent 55%,
+    rgba(226, 232, 240, 0.55) 100%
+  );
+}
+
+html.light .lab-card {
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: #E2E8F0;
+  color: #0F172A;
+}
+
+html.light .lab-card:hover {
+  border-color: #CBD5E1;
+}
+
+html.light header {
+  background-color: rgba(248, 250, 252, 0.88) !important;
+  border-color: #E2E8F0 !important;
+}
+
+html.light h1,
+html.light h2,
+html.light h3,
+html.light .text-slate-50,
+html.light .text-slate-100,
+html.light .text-zinc-50,
+html.light .text-zinc-100,
+html.light .text-zinc-200,
+html.light .text-\[\#F7F8F8\],
+html.light .text-\[\#FAFAFA\],
+html.light .text-indigo-100,
+html.light .text-indigo-200 {
+  color: #0F172A !important;
+}
+
+html.light .text-zinc-300,
+html.light .text-zinc-400,
+html.light .text-slate-300,
+html.light .text-slate-400,
+html.light .text-\[\#8A8F98\],
+html.light .text-\[\#94A3B8\] {
+  color: #475569 !important;
+}
+
+html.light .text-zinc-500,
+html.light .text-slate-500,
+html.light .text-\[\#62666D\] {
+  color: #64748B !important;
+}
+
+html.light .bg-\[\#5E6AD2\] {
+  color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#5E6AD2\] * {
+  color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#08090A\],
+html.light .bg-\[\#08090A\]\/90,
+html.light .bg-\[\#08090A\]\/85,
+html.light .bg-\[\#08090A\]\/80,
+html.light .bg-\[\#08090A\]\/55,
+html.light .bg-\[\#121316\],
+html.light .bg-\[\#121316\]\/70,
+html.light .bg-\[\#1A1D24\] {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+}
+
+html.light .border-white\/10,
+html.light .border-white\/15,
+html.light .border-white\/\[0\.08\],
+html.light .border-\[\#22252B\] {
+  border-color: #E2E8F0 !important;
+}
+
+::selection {
+  background-color: rgba(94, 106, 210, 0.3);
+  color: #F7F8F8;
+}
+
+/* Linear / Vercel subtle architectural grid */
+.bg-motion-lab-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Elevated Frosted Glass Card so backdrop visuals shine through cleanly */
+.lab-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lab-card:hover {
+  border-color: var(--border-focus);
+}
+
+/* Subtle edge vignette */
+.cinematic-vignette {
+  background: radial-gradient(
+    circle at 50% 35%,
+    transparent 50%,
+    rgba(4, 4, 5, 0.68) 100%
+  );
+}
+
+/* Overhead Linear/Aceternity Stage Spotlight */
+.hero-spotlight {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 0%,
+    rgba(94, 106, 210, 0.22),
+    rgba(94, 106, 210, 0.06) 50%,
+    transparent 80%
+  );
+}
+
+/* Animated Conic Border Beam (MagicUI / Linear style) */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes borderBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.border-beam {
+  position: relative;
+}
+
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 70%,
+    #5E6AD2 85%,
+    #94A3B8 95%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: borderBeamSpin 5.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam::before {
+    animation: none;
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(255, 255, 255, 0.012) 3px,
+    rgba(255, 255, 255, 0.012) 4px
+  );
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5E6AD2;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-resume,
+  .printable-resume * {
+    visibility: visible;
+  }
+  .printable-resume {
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    border: none;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
