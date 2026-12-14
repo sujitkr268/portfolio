@@ -139,25 +139,42 @@ function FarmOSSimulator() {
 }
 
 function SlothDigestSimulator() {
-  const [condensed, setCondensed] = useState(false);
+  const [mode, setMode] = useState<"raw" | "tldr">("raw");
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 border-b border-[#22252B] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22252B] pb-3">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#5E6AD2]">
           <MessageSquareText className="h-3.5 w-3.5" />
           INTERACTIVE PREVIEW · LOCAL OLLAMA SUMMARIZER
         </span>
-        <button
-          type="button"
-          onClick={() => setCondensed((v) => !v)}
-          className="rounded-md bg-[#5E6AD2] px-3 py-1 font-mono text-[11px] font-semibold text-white hover:bg-[#7C86E8] transition-colors cursor-pointer"
-        >
-          {condensed ? "SHOW RAW CHAT" : "SUMMARIZE WITH OLLAMA"}
-        </button>
+        <div className="flex gap-1.5 font-mono text-[11px]">
+          <button
+            type="button"
+            onClick={() => setMode("raw")}
+            className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
+              mode === "raw"
+                ? "bg-[#5E6AD2] text-white font-semibold"
+                : "bg-[#1A1D24] text-[#8A8F98] hover:text-white"
+            }`}
+          >
+            Raw Group Chat (142 msgs)
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("tldr")}
+            className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
+              mode === "tldr"
+                ? "bg-[#3FB950] text-[#08090A] font-semibold"
+                : "bg-[#1A1D24] text-[#8A8F98] hover:text-white"
+            }`}
+          >
+            Sloth AI TL;DR
+          </button>
+        </div>
       </div>
 
-      {!condensed ? (
+      {mode === "raw" ? (
         <div className="space-y-2 rounded-xl border border-[#22252B] bg-[#08090A] p-4 font-mono text-xs text-[#8A8F98]">
           <div>[08:12] Priya: Wait did we push the FastAPI auth hotfix yet?</div>
           <div>[08:14] Rohan: Checking PR #42, also Neon DB URL changed in staging</div>
@@ -165,14 +182,14 @@ function SlothDigestSimulator() {
           <div>[08:19] Priya: @Sujit can you verify the Swagger schema before noon?</div>
         </div>
       ) : (
-        <div className="space-y-2.5 rounded-xl border border-[#5E6AD2]/40 bg-[#08090A] p-4">
+        <div className="space-y-2.5 rounded-xl border border-[#3FB950]/40 bg-[#08090A] p-4">
           <div className="font-mono text-[11px] text-[#3FB950]">
-            MORNING BRIEFING · STATE: VERIFIED
+            KEY DECISIONS &amp; ACTION ITEMS · 142 MSGS CONDENSED
           </div>
           <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-200">
-            <li>• Demo shifted to 3:00 PM — deck due 1:30 PM.</li>
-            <li>• Action for Sujit: Verify Swagger schema before 12:00 PM.</li>
-            <li>• Infra note: Update Neon DB staging URL after PR #42.</li>
+            <li>• <span className="text-zinc-400 font-mono text-[11px]">[DECISION]</span> Demo shifted to 3:00 PM — deck due 1:30 PM.</li>
+            <li>• <span className="text-zinc-400 font-mono text-[11px]">[ACTION @Sujit]</span> Verify Swagger schema before 12:00 PM.</li>
+            <li>• <span className="text-zinc-400 font-mono text-[11px]">[INFRA]</span> Update Neon DB staging URL after PR #42.</li>
           </ul>
           <div className="rounded bg-[#121316] px-3 py-2 font-mono text-[11px] text-[#8A8F98]">
             Suggested Reply: &ldquo;On it — verifying Swagger schema now and updating staging env.&rdquo;
@@ -188,7 +205,7 @@ function WalletAuthSimulator() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 border-b border-[#22252B] pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22252B] pb-3">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#3FB950]">
           <KeyRound className="h-3.5 w-3.5" />
           INTERACTIVE PREVIEW · METAMASK + ETHERS.JS
@@ -196,9 +213,13 @@ function WalletAuthSimulator() {
         <button
           type="button"
           onClick={() => setVerified((v) => !v)}
-          className="rounded-md bg-[#5E6AD2] px-3 py-1 font-mono text-[11px] font-semibold text-white hover:bg-[#7C86E8] transition-colors cursor-pointer"
+          className={`rounded-md px-3 py-1 font-mono text-[11px] font-semibold transition-colors cursor-pointer ${
+            verified
+              ? "bg-[#1A1D24] text-[#8A8F98] hover:text-white border border-[#22252B]"
+              : "bg-[#5E6AD2] text-white hover:bg-[#7C86E8]"
+          }`}
         >
-          {verified ? "RESET SESSION" : "SIGN CHALLENGE NONCE"}
+          {verified ? "Reset Pass" : "Connect MetaMask & Verify Ticket"}
         </button>
       </div>
 
@@ -212,14 +233,20 @@ function WalletAuthSimulator() {
           <span className="text-[#8A8F98]">0x9f4a...7c21</span>
         </div>
         <div className="flex items-center justify-between border-t border-[#22252B] pt-2.5">
-          <span className="text-[#8A8F98]">Check-In Status:</span>
+          <span className="text-[#8A8F98]">Pass Status:</span>
           {verified ? (
-            <span className="inline-flex items-center gap-1.5 text-[#3FB950] font-semibold">
-              <CheckCircle2 className="h-3.5 w-3.5" />
-              VERIFIED PASS ISSUED
-            </span>
+            <motion.span
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#3FB950]/40 bg-[#3FB950]/10 px-2.5 py-0.5 text-[#3FB950] font-semibold"
+            >
+              <CheckCircle2 className="h-3.5 w-3.5 animate-pulse" />
+              VERIFIED ON-CHAIN (0x71C...89A)
+            </motion.span>
           ) : (
-            <span className="text-[#62666D]">Awaiting wallet signature...</span>
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-amber-300">
+              PENDING SIGNATURE
+            </span>
           )}
         </div>
       </div>
@@ -228,13 +255,25 @@ function WalletAuthSimulator() {
 }
 
 function TouchGrassSimulator() {
-  const [minutes, setMinutes] = useState<15 | 30 | 60>(15);
+  const [weather, setWeather] = useState<"Sunny" | "Cloudy" | "Evening">("Sunny");
+  const [missionIdx, setMissionIdx] = useState(0);
 
-  const missions: Record<15 | 30 | 60, string> = {
-    15: "Step outside without headphones. Count 5 distinct architectural textures and notice wind direction for 3 minutes.",
-    30: "Walk a new 1.5km neighborhood loop. Photograph 3 natural color gradients and pause at the quietest bench.",
-    60: "Full screen-free park expedition: bring a notebook, map 4 sensory observations, and walk back via an unfamiliar street.",
+  const missions: Record<"Sunny" | "Cloudy" | "Evening", string[]> = {
+    Sunny: [
+      "Step outside without headphones for 15 mins. Count 5 distinct architectural textures and track shadow angles.",
+      "Walk a 1.5km sunlit loop. Spot 3 natural color gradients and pause at a quiet bench for 3 minutes.",
+    ],
+    Cloudy: [
+      "Take a brisk 20-minute walk under overcast skies. Notice wind direction and listen for 4 distant ambient sounds.",
+      "Explore an unfamiliar side street for 15 minutes. Sketch or note 3 interesting storefront or tree patterns.",
+    ],
+    Evening: [
+      "Screen-free twilight walk: leave your phone in your pocket and observe streetlamps flickering on along a 1km path.",
+      "15-minute evening reset: step onto a terrace or park path, breathe 4-7-8, and spot the first visible stars.",
+    ],
   };
+
+  const currentMission = missions[weather][missionIdx % missions[weather].length];
 
   return (
     <div className="space-y-4">
@@ -244,29 +283,41 @@ function TouchGrassSimulator() {
           INTERACTIVE PREVIEW · MISSION PIPELINE
         </span>
         <div className="flex gap-1.5 font-mono text-[11px]">
-          {([15, 30, 60] as const).map((m) => (
+          {(["Sunny", "Cloudy", "Evening"] as const).map((w) => (
             <button
-              key={m}
+              key={w}
               type="button"
-              onClick={() => setMinutes(m)}
+              onClick={() => {
+                setWeather(w);
+                setMissionIdx(0);
+              }}
               className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
-                minutes === m
+                weather === w
                   ? "bg-[#5E6AD2] text-white font-semibold"
                   : "bg-[#1A1D24] text-[#8A8F98] hover:text-white"
               }`}
             >
-              {m} min
+              {w}
             </button>
           ))}
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#22252B] bg-[#08090A] p-4 space-y-2">
-        <div className="font-mono text-[11px] text-[#3FB950]">
-          CURATED {minutes}-MINUTE EXPEDITION
+      <div className="rounded-xl border border-[#22252B] bg-[#08090A] p-4 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="font-mono text-[11px] text-[#3FB950]">
+            SENSORY MISSION · {weather.toUpperCase()} MODE
+          </div>
+          <button
+            type="button"
+            onClick={() => setMissionIdx((i) => i + 1)}
+            className="rounded-md bg-[#5E6AD2] px-2.5 py-1 font-mono text-[11px] font-semibold text-white hover:bg-[#7C86E8] transition-colors cursor-pointer"
+          >
+            Generate Outdoor Mission
+          </button>
         </div>
         <p className="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-          {missions[minutes]}
+          {currentMission}
         </p>
       </div>
     </div>
@@ -274,64 +325,85 @@ function TouchGrassSimulator() {
 }
 
 function SmartCartSimulator() {
-  const [budget, setBudget] = useState<1500 | 3000 | 5000>(3000);
+  const [query, setQuery] = useState<
+    "ANC Headphones < ₹3,000" | "Ergonomic Mechanical Keyboard" | "4K USB-C Monitor"
+  >("ANC Headphones < ₹3,000");
 
-  const plans: Record<
-    1500 | 3000 | 5000,
-    { bundle: string; savings: string; pick: string }
+  const comparisons: Record<
+    "ANC Headphones < ₹3,000" | "Ergonomic Mechanical Keyboard" | "4K USB-C Monitor",
+    { winner: string; score: string; pros: string; cons: string }
   > = {
-    1500: {
-      bundle: "Essentials Desk Setup (2 items)",
-      savings: "₹240 below cap",
-      pick: "Matches budget constraint via FastAPI ranking pipeline with zero overspend.",
+    "ANC Headphones < ₹3,000": {
+      winner: "Soundcore Q20i (₹2,799)",
+      score: "9.2 / 10 Best Value",
+      pros: "Hybrid ANC, 40hr battery, multipoint Bluetooth",
+      cons: "Micro-USB/older plastic hinge feel",
     },
-    3000: {
-      bundle: "Developer Peripheral Pack (3 items)",
-      savings: "₹380 below cap",
-      pick: "Combines highest review score items within ₹3,000 limit using AI recommendation scoring.",
+    "Ergonomic Mechanical Keyboard": {
+      winner: "Keychron K2 V2 Hot-Swap (₹6,499)",
+      score: "9.4 / 10 Best Value",
+      pros: "Mac/Linux layout, tactile Gateron switches, compact 75%",
+      cons: "Tall front profile without wrist rest",
     },
-    5000: {
-      bundle: "Complete Workstation Bundle (4 items)",
-      savings: "₹520 below cap",
-      pick: "Optimizes category coverage and cross-seller pricing across PayPal AI Hackathon flow.",
+    "4K USB-C Monitor": {
+      winner: "LG 27UP850-W 27\" IPS (₹31,999)",
+      score: "9.1 / 10 Best Value",
+      pros: "96W USB-C PD, 95% DCI-P3, crisp text scaling",
+      cons: "60Hz refresh rate, basic built-in speakers",
     },
   };
 
-  const active = plans[budget];
+  const active = comparisons[query];
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#22252B] pb-3">
         <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#5E6AD2]">
           <ShoppingCart className="h-3.5 w-3.5" />
-          INTERACTIVE PREVIEW · SMARTCART AI BUDGET ENGINE
+          INTERACTIVE PREVIEW · SMARTCART AI COMPARISON
         </span>
-        <div className="flex gap-1.5 font-mono text-[11px]">
-          {([1500, 3000, 5000] as const).map((b) => (
-            <button
-              key={b}
-              type="button"
-              onClick={() => setBudget(b)}
-              className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
-                budget === b
-                  ? "bg-[#5E6AD2] text-white font-semibold"
-                  : "bg-[#1A1D24] text-[#8A8F98] hover:text-white"
-              }`}
-            >
-              ₹{b}
-            </button>
-          ))}
-        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+        {(
+          [
+            "ANC Headphones < ₹3,000",
+            "Ergonomic Mechanical Keyboard",
+            "4K USB-C Monitor",
+          ] as const
+        ).map((q) => (
+          <button
+            key={q}
+            type="button"
+            onClick={() => setQuery(q)}
+            className={`rounded px-2.5 py-1 transition-colors cursor-pointer ${
+              query === q
+                ? "bg-[#5E6AD2] text-white font-semibold"
+                : "bg-[#1A1D24] text-[#8A8F98] hover:text-white"
+            }`}
+          >
+            {q}
+          </button>
+        ))}
       </div>
 
       <div className="rounded-xl border border-[#22252B] bg-[#08090A] p-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
-          <span className="text-[#F7F8F8] font-semibold">{active.bundle}</span>
-          <span className="text-[#3FB950]">{active.savings}</span>
+          <span className="text-[#F7F8F8] font-semibold">{active.winner}</span>
+          <span className="rounded bg-[#3FB950]/15 px-2 py-0.5 text-[#3FB950] font-semibold">
+            {active.score}
+          </span>
         </div>
-        <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed pt-1 border-t border-[#22252B]">
-          {active.pick}
-        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-[#22252B] text-xs">
+          <div className="text-zinc-300">
+            <span className="font-mono text-[11px] text-[#3FB950]">PROS: </span>
+            {active.pros}
+          </div>
+          <div className="text-zinc-400">
+            <span className="font-mono text-[11px] text-amber-400">CONS: </span>
+            {active.cons}
+          </div>
+        </div>
       </div>
     </div>
   );

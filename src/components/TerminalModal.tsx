@@ -375,6 +375,27 @@ export default function TerminalModal({
               <div ref={bottomRef} />
             </div>
 
+            {/* Context-Aware Starter Chips */}
+            {messages.length <= 1 && (
+              <div className="flex flex-wrap gap-1.5 border-t border-white/10 bg-[#0D0E11] px-4 py-2.5">
+                {[
+                  "Summarize Sujit's Full-Stack & Applied AI stack",
+                  "Walk me through FarmOS and RepoPilot-AI",
+                  "What open-source contributions has Sujit merged?",
+                  "Draft a short recruiter outreach note for an AI internship",
+                ].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => askQuestion(chip)}
+                    className="rounded-full border border-[#5E6AD2]/35 bg-[#5E6AD2]/10 px-2.5 py-1 font-mono text-[11px] text-indigo-200 hover:bg-[#5E6AD2]/25 hover:border-[#5E6AD2] transition-colors cursor-pointer text-left"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {/* Input */}
             <form
               onSubmit={handleSubmit}

@@ -6,11 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import {
   Award,
-  FileText,
+  ArrowDown,
   GitBranch,
   GraduationCap,
   MapPin,
-  TerminalSquare,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import MagneticButton from "./MagneticButton";
@@ -20,14 +19,14 @@ import AnimatedAvatar from "./AnimatedAvatar";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface HeroProps {
-  onOpenTerminal: () => void;
-  onOpenResume: () => void;
+  onOpenTerminal?: () => void;
+  onOpenResume?: () => void;
 }
 
 const SCRAMBLE_TARGET = "STATUS: OPEN TO INTERNSHIPS • HIT CGPA 9.06/10";
 const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.:/";
 
-export default function Hero({ onOpenTerminal, onOpenResume }: HeroProps) {
+export default function Hero(_props: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const [telemetryText, setTelemetryText] = useState<string>(SCRAMBLE_TARGET);
 
@@ -132,9 +131,6 @@ export default function Hero({ onOpenTerminal, onOpenResume }: HeroProps) {
             <div className="overflow-hidden">
               <h1 className="hero-mask-reveal text-5xl sm:text-7xl lg:text-[5.25rem] font-bold tracking-tight leading-[0.95] text-slate-50">
                 {PROFILE.name}
-                <span className="block mt-2 text-slate-400 font-medium text-2xl sm:text-3xl lg:text-4xl tracking-tight">
-                  B.Tech CSE student building full-stack apps &amp; applied AI.
-                </span>
               </h1>
             </div>
 
@@ -144,23 +140,23 @@ export default function Hero({ onOpenTerminal, onOpenResume }: HeroProps) {
               </p>
             </div>
 
-            {/* Clean Developer CTAs */}
+            {/* Single High-Contrast Hero CTA + Pulsing Status Pill */}
             <div className="hero-mask-reveal flex flex-wrap items-center gap-3.5 pt-2">
               <MagneticButton
-                onClick={onOpenTerminal}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#5E6AD2]/45 bg-[#5E6AD2]/15 px-5 py-3 font-mono text-xs sm:text-sm text-indigo-100 hover:bg-[#5E6AD2]/25 hover:border-[#5E6AD2] transition-colors cursor-pointer"
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#5E6AD2] bg-[#5E6AD2] px-5 py-3 font-mono text-xs sm:text-sm font-semibold text-white shadow-[0_0_24px_rgba(94,106,210,0.35)] hover:bg-[#4F5BC4] transition-colors cursor-pointer"
               >
-                <TerminalSquare className="h-4 w-4 text-[#5E6AD2]" />
-                <span>ASK SUJIT AI [⌘K]</span>
+                <span>Try Interactive Workbench</span>
+                <ArrowDown className="h-4 w-4" />
               </MagneticButton>
 
-              <MagneticButton
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#22252B] bg-[#121316] px-4 py-3 font-mono text-xs sm:text-sm text-zinc-200 hover:border-[#5E6AD2]/60 hover:text-white transition-colors cursor-pointer"
-              >
-                <FileText className="h-4 w-4 text-[#94A3B8]" />
-                <span>RESUME</span>
-              </MagneticButton>
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 font-mono text-[11px] sm:text-xs text-emerald-300">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
+                <span>STATUS: OPEN TO INTERNSHIPS • HIT CGPA 9.06/10</span>
+              </div>
 
               <MagneticButton
                 href={PROFILE.social.github}
